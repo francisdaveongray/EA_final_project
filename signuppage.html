@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sign Up - Rural Health Center</title>
+
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Site styles -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-success">
+    <div class="container">
+      <a class="navbar-brand text-white" href="homepage.html">Rural Health Center</a>
+      <div class="ms-auto d-flex align-items-center">
+        <a href="homepage.html" class="btn btn-outline-light me-2">Home</a>
+        <a href="loginpage.html" class="btn btn-outline-light">Log In</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <div class="position-relative header-landscape" style="margin-bottom:-40px;">
+    <img
+      src="https://res.cloudinary.com/dbaxkpe6a/image/upload/v1730869298/medium_What_is_the_meaning_of_patient_care_2a9c5eef1d.png"
+      alt="Rural Health Center"
+      class="img-fluid w-100 header-photo"
+    />
+    <div class="header-overlay d-flex flex-column justify-content-center align-items-center">
+      <span class="header-title text-center px-2">
+        Rural Health Center<br>
+        <span>Join our community — accessible care for every family</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- Signup Card -->
+  <div class="container" style="position:relative; z-index:2;">
+    <div class="row justify-content-center">
+      <div class="col-md-7 col-lg-6">
+        <div class="card border border-success border-2 shadow login-glass-card p-4 mt-5">
+
+          <h3 id="formHeading" class="mb-3 text-success text-center">
+            <i class="fa-solid fa-user-plus me-2"></i>
+            Sign Up as Patient
+          </h3>
+
+          <!-- Bootstrap validation: needs-validation -->
+          <form id="signupForm" class="needs-validation" novalidate>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="firstName" class="form-label"><i class="fa fa-user me-2"></i>First name</label>
+                <input type="text" class="form-control" id="firstName" required>
+                <div class="invalid-feedback">Please provide a first name.</div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="lastName" class="form-label"><i class="fa fa-user me-2"></i>Last name</label>
+                <input type="text" class="form-control" id="lastName" required>
+                <div class="invalid-feedback">Please provide a last name.</div>
+              </div>
+
+              <div class="col-12">
+                <label for="signupEmail" class="form-label"><i class="fa fa-envelope me-2"></i>Email address</label>
+                <input type="email" class="form-control" id="signupEmail" required autocomplete="username">
+                <div class="invalid-feedback">Please enter a valid email address.</div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="signupPassword" class="form-label"><i class="fa fa-lock me-2"></i>Password</label>
+                <input type="password" class="form-control" id="signupPassword" required minlength="6" autocomplete="new-password">
+                <div class="invalid-feedback">Please enter a password (6 characters or more).</div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="confirmPassword" class="form-label"><i class="fa fa-lock me-2"></i>Confirm password</label>
+                <input type="password" class="form-control" id="confirmPassword" required minlength="6" autocomplete="new-password">
+                <div class="invalid-feedback" id="confirmFeedback">Passwords must match.</div>
+              </div>
+
+              <div class="col-12 text-end">
+                <a href="#" class="text-success text-decoration-underline">Forgot password?</a>
+              </div>
+
+              <div class="col-12">
+                <button type="submit" id="submitBtn" class="btn btn-success w-100">Create account</button>
+              </div>
+
+              <div class="col-12 text-center mt-2">
+                <span>Already have an account? <a href="loginpage.html">Log in</a></span>
+                <div class="role-note mt-2">You're registering as a Patient. After signup you'll be taken to the patient welcome page.</div>
+              </div>
+            </div>
+          </form>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-links mb-1">
+      <ul>
+        <li><strong>Company</strong></li>
+        <li><a href="homepage.html#about">About</a></li>
+        <li><a href="homepage.html#partners">Partners</a></li>
+      </ul>
+      <ul>
+        <li><strong>Contact</strong></li>
+        <li><a href="mailto:info@ruralhealthcenter.org">Email Us</a></li>
+        <li>Phone: (012) 345-6789</li>
+      </ul>
+      <ul>
+        <li><strong>Learn</strong></li>
+        <li><a href="homepage.html#data">Knowledge</a></li>
+        <li><a href="homepage.html#faq">FAQ</a></li>
+      </ul>
+      <ul>
+        <li><strong>Services</strong></li>
+        <li>Immunization</li>
+        <li>Consultation</li>
+        <li>Deworming</li>
+        <li>Pre-natal Checkup</li>
+      </ul>
+      <ul>
+        <li><strong>Industry</strong></li>
+        <li>Healthcare Innovation</li>
+        <li>Partnership Programs</li>
+      </ul>
+      <ul class="footer-social mt-2">
+        <li><strong>Social Media</strong></li>
+        <li>
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+          <a href="#"><i class="fab fa-linkedin"></i></a>
+        </li>
+      </ul>
+    </div>
+    <div class="mb-2">&copy; 2025 Rural Health Center. All rights reserved.</div>
+  </footer>
+
+  <!-- Bootstrap JS bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Prototype-only: UI behavior and Bootstrap validation.
+      // In production, replace with secure server-side signup handling.
+      var form = document.getElementById('signupForm');
+      var password = document.getElementById('signupPassword');
+      var confirmPassword = document.getElementById('confirmPassword');
+      var confirmFeedback = document.getElementById('confirmFeedback');
+
+      function passwordsMatch() {
+        return password.value === confirmPassword.value;
+      }
+
+      // Live validation for confirm password
+      [password, confirmPassword].forEach(function (el) {
+        if (!el) return;
+        el.addEventListener('input', function () {
+          if (confirmPassword.value.length > 0) {
+            if (!passwordsMatch()) {
+              confirmPassword.setCustomValidity('Passwords do not match');
+              confirmFeedback.textContent = 'Passwords do not match.';
+            } else {
+              confirmPassword.setCustomValidity('');
+              confirmFeedback.textContent = 'Passwords must match.';
+            }
+          } else {
+            confirmPassword.setCustomValidity('');
+            confirmFeedback.textContent = 'Passwords must match.';
+          }
+        }, false);
+      });
+
+      // Bootstrap custom validation handling (official pattern)
+      form.addEventListener('submit', function (event) {
+        if (!form.checkValidity()) {
+          event.preventDefault();
+          event.stopPropagation();
+          form.classList.add('was-validated');
+          return;
+        }
+
+        // Demo-only redirect. Replace with real signup POST over HTTPS.
+        event.preventDefault();
+        window.location.href = 'welcomesignup.html';
+      }, false);
+    })();
+  </script>
+</body>
+</html>

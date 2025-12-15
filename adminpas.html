@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PAS - Patient Appointment Scheduler</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Site CSS -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Navbar (consistent) -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-success">
+    <div class="container">
+      <a class="navbar-brand text-white" href="admindashboard.html">Rural Health Center</a>
+      <div class="ms-auto d-flex nav-icons">
+        <a class="btn btn-outline-light me-2" href="admindashboard.html">Back to Dashboard</a>
+        <a class="btn btn-outline-light" href="recordpas.html">View Records</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Small glass-style header -->
+  <div class="position-relative" style="margin-bottom:-40px;">
+    <img src="https://www.tigahealth.com/wp-content/uploads/2024/10/Benefits-of-e-Appointment-Systems-in-Healthcare-1.jpg"
+         alt="PAS header" class="img-fluid w-100 login-header-photo" />
+    <div class="login-header-overlay d-flex flex-column justify-content-center align-items-center">
+      <span class="login-title text-center px-2">
+        Patient Appointment Scheduler<br>
+        <span>Book and manage patient visits</span>
+      </span>
+    </div>
+  </div>
+
+  <main class="container my-5" style="position:relative; z-index:2;">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h3 class="text-success mb-0">Patient Appointment Scheduler Overview</h3>
+      <div>
+        <button class="btn btn-success me-2" data-bs-toggle="modal" data-bs-target="#addApptModal">
+          <i class="fa fa-plus me-1"></i> New Appointment
+        </button>
+        <a class="btn btn-outline-secondary" href="recordpas.html">All Appointments</a>
+      </div>
+    </div>
+
+    <!-- upcoming appointments table -->
+    <div class="card mb-4">
+      <div class="card-body">
+        <h6 class="card-title">Upcoming Appointments</h6>
+        <div class="table-responsive">
+          <table class="table table-hover" id="pasUpcomingTable">
+            <thead class="table-light">
+              <tr>
+                <th>Patient</th>
+                <th>Email</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Service</th>
+                <th>Contact</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- sample rows -->
+              <tr>
+                <td>Maria Santos</td>
+                <td>maria.s@example.com</td>
+                <td>2025-12-11</td>
+                <td>09:30</td>
+                <td>Consultation</td>
+                <td>0917-000-111</td>
+                <td>
+                  <button class="btn btn-sm btn-outline-success">View</button>
+                  <button class="btn btn-sm btn-outline-danger">Cancel</button>
+                </td>
+              </tr>
+              <tr>
+                <td>Juan dela Cruz</td>
+                <td>juan.dc@example.com</td>
+                <td>2025-12-12</td>
+                <td>10:00</td>
+                <td>Immunization</td>
+                <td>0917-222-333</td>
+                <td>
+                  <button class="btn btn-sm btn-outline-success">View</button>
+                  <button class="btn btn-sm btn-outline-danger">Cancel</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- quick filters / stats -->
+    <div class="row g-3">
+      <div class="col-md-4">
+        <div class="card p-3 text-center">
+          <h6 class="mb-1">Today</h6>
+          <div class="h3 fw-bold">8</div>
+          <small class="text-muted">appointments</small>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card p-3 text-center">
+          <h6 class="mb-1">This week</h6>
+          <div class="h3 fw-bold">47</div>
+          <small class="text-muted">appointments</small>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card p-3 text-center">
+          <h6 class="mb-1">No-shows</h6>
+          <div class="h3 fw-bold text-danger">2</div>
+          <small class="text-muted">last 7 days</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Access Other Systems -->
+    <div class="mt-4">
+      <h6>Access Other Systems:</h6>
+      <div class="d-flex flex-wrap gap-2">
+        <a href="ims.html" class="btn btn-outline-success btn-sm">Immunization Monitoring</a>
+        <a href="msi.html" class="btn btn-outline-success btn-sm">Medical Inventory</a>
+        <a href="adminhome.html" class="btn btn-success btn-sm">Back to Home</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Add Appointment Modal -->
+  <div class="modal fade" id="addApptModal" tabindex="-1" aria-labelledby="addApptLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <form class="modal-content needs-validation" id="addApptForm" novalidate>
+        <div class="modal-header">
+          <h5 class="modal-title" id="addApptLabel"><i class="fa fa-plus me-2"></i> New Appointment</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-2">
+            <label class="form-label">Patient name</label>
+            <input type="text" id="apptPatient" class="form-control" required />
+            <div class="invalid-feedback">Enter patient name</div>
+          </div>
+
+          <div class="mb-2">
+            <label class="form-label">Email</label>
+            <input type="email" id="apptEmail" class="form-control" placeholder="patient@example.com" required />
+            <div class="invalid-feedback">Enter a valid email</div>
+          </div>
+
+          <div class="row g-2">
+            <div class="col-6">
+              <label class="form-label">Date</label>
+              <input type="date" id="apptDate" class="form-control" required />
+              <div class="invalid-feedback">Select date</div>
+            </div>
+            <div class="col-6">
+              <label class="form-label">Time</label>
+              <input type="time" id="apptTime" class="form-control" required />
+              <div class="invalid-feedback">Select time</div>
+            </div>
+          </div>
+          <div class="mb-2 mt-2">
+            <label class="form-label">Service</label>
+            <select id="apptService" class="form-select" required>
+              <option value="">Choose...</option>
+              <option>Consultation</option>
+              <option>Immunization</option>
+              <option>Pre-natal Check-up</option>
+              <option>Medical Distribution</option>
+              <option>OPT</option>
+              <option>Follow Up Check-up</option>
+              <option>Mother Class</option>
+              <option>Others</option>
+            </select>
+            <div class="invalid-feedback">Select a service</div>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">Contact</label>
+            <input type="text" id="apptContact" class="form-control" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-bs-dismiss="modal" type="button">Close</button>
+          <button class="btn btn-success" type="submit">Save Appointment</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Bootstrap + small prototype script -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (function(){
+      // Add appointment to the Upcoming table (prototype-only)
+      var form = document.getElementById('addApptForm');
+      form.addEventListener('submit', function(e){
+        if (!form.checkValidity()) { e.preventDefault(); e.stopPropagation(); form.classList.add('was-validated'); return; }
+        e.preventDefault();
+
+        var name = document.getElementById('apptPatient').value;
+        var email = document.getElementById('apptEmail').value;
+        var date = document.getElementById('apptDate').value;
+        var time = document.getElementById('apptTime').value;
+        var service = document.getElementById('apptService').value;
+        var contact = document.getElementById('apptContact').value || '-';
+
+        var tbody = document.querySelector('#pasUpcomingTable tbody');
+        var tr = document.createElement('tr');
+        tr.innerHTML = '<td>'+escapeHtml(name)+'</td><td>'+escapeHtml(email)+'</td><td>'+escapeHtml(date)+'</td><td>'+escapeHtml(time)+'</td><td>'+escapeHtml(service)+'</td><td>'+escapeHtml(contact)+'</td><td><button class="btn btn-sm btn-outline-success">View</button> <button class="btn btn-sm btn-outline-danger">Cancel</button></td>';
+        tbody.prepend(tr);
+
+        // Close modal
+        var modal = bootstrap.Modal.getInstance(document.getElementById('addApptModal'));
+        modal.hide();
+        form.classList.remove('was-validated');
+        form.reset();
+      });
+
+      // Simple HTML escape to avoid injection in prototype
+      function escapeHtml(str){ return String(str).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'); }
+    })();
+  </script>
+</body>
+</html>

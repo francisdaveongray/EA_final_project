@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Medical Inventory</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-light bg-success">
+    <div class="container">
+      <a class="navbar-brand text-white" href="admindashboard.html">Rural Health Center</a>
+      <div class="ms-auto">
+        <a class="btn btn-outline-light me-2" href="msirecord.html">View Inventory</a>
+        <a class="btn btn-outline-light" href="admindashboard.html">Dashboard</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="position-relative" style="margin-bottom:-40px;">
+    <img src="https://media.sortly.com/wp-content/uploads/2018/07/12130452/Flat-lay-of-various-medical-supplies-on-gray-background-624567292_2125x1416.jpeg"
+         alt="Inventory header" class="img-fluid w-100 login-header-photo" />
+    <div class="login-header-overlay d-flex flex-column justify-content-center align-items-center">
+      <span class="login-title text-center px-2">
+        Medical Inventory System<br>
+        <span>Manage stock, Inventory & expiration</span>
+      </span>
+    </div>
+  </div>
+
+  <main class="container my-5" style="position:relative; z-index:2;">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h3 class="text-success mb-0">Inventory</h3>
+      <div>
+        <button class="btn btn-success me-2" data-bs-toggle="modal" data-bs-target="#addItemModal"><i class="fa fa-plus me-1"></i> Add Item</button>
+        <a class="btn btn-outline-secondary" href="msirecord.html">All Items</a>
+      </div>
+    </div>
+
+    <!-- Low stock alert -->
+    <div class="card mb-4">
+      <div class="card-body">
+        <h6 class="card-title">Low Stock Items</h6>
+        <ul class="list-group list-group-flush" id="lowStockList">
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            Paracetamol 500mg <small class="text-muted"> (Medicine)</small>
+            <span class="badge bg-warning text-dark">3 left</span>
+          </li>
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            Tetanus Vaccine <small class="text-muted"> (Vaccine)</small>
+            <span class="badge bg-warning text-dark">8 left</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Summary cards -->
+    <div class="row g-3">
+      <div class="col-md-4">
+        <div class="card p-3 text-center">
+          <h6 class="mb-1">Total Items</h6>
+          <div class="h3 fw-bold">184</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card p-3 text-center">
+          <h6 class="mb-1">Near expiry</h6>
+          <div class="h3 fw-bold text-warning">7</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card p-3 text-center">
+          <h6 class="mb-1">Out of stock</h6>
+          <div class="h3 fw-bold text-danger">1</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Access Other Systems -->
+    <div class="mt-4">
+      <h6>Access Other Systems:</h6>
+      <div class="d-flex flex-wrap gap-2">
+        <a href="adminpas.html" class="btn btn-outline-success btn-sm">Patient Appointment Scheduler</a>
+        <a href="ims.html" class="btn btn-outline-success btn-sm">Immunization Monitoring</a>
+        <a href="adminhome.html" class="btn btn-success btn-sm">Back to Home</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Add Item Modal -->
+  <div class="modal fade" id="addItemModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <form class="modal-content needs-validation" id="addItemForm" novalidate>
+        <div class="modal-header">
+          <h5 class="modal-title"><i class="fa fa-plus me-2"></i> Add Inventory Item</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-2">
+            <label class="form-label">Item name</label>
+            <input id="itemName" class="form-control" required />
+            <div class="invalid-feedback">Enter item name</div>
+          </div>
+          <div class="row g-2">
+            <div class="col-4">
+              <label class="form-label">Quantity</label>
+              <input id="itemQty" type="number" class="form-control" min="0" required />
+              <div class="invalid-feedback">Enter quantity</div>
+            </div>
+            <div class="col-4">
+              <label class="form-label">Type</label>
+              <select id="itemType" class="form-select" required>
+                <option value="">Choose...</option>
+                <option>Medicine</option>
+                <option>Vaccine</option>
+                <option>Consumable</option>
+                <option>Equipment</option>
+              </select>
+              <div class="invalid-feedback">Select a type</div>
+            </div>
+            <div class="col-4">
+              <label class="form-label">Expiry</label>
+              <input id="itemExpiry" type="date" class="form-control" />
+            </div>
+          </div>
+          <div class="mb-2 mt-2">
+            <label class="form-label">Notes</label>
+            <input id="itemNotes" class="form-control" />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-bs-dismiss="modal" type="button">Close</button>
+          <button class="btn btn-success" type="submit">Add Item</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (function(){
+      var form = document.getElementById('addItemForm');
+      form.addEventListener('submit', function(e){
+        if (!form.checkValidity()){ e.preventDefault(); e.stopPropagation(); form.classList.add('was-validated'); return; }
+        e.preventDefault();
+        var name = document.getElementById('itemName').value;
+        var qty = parseInt(document.getElementById('itemQty').value,10) || 0;
+        var type = document.getElementById('itemType').value || 'Unknown';
+        var expiry = document.getElementById('itemExpiry').value || 'N/A';
+        var notes = document.getElementById('itemNotes').value || '';
+
+        // update lowStockList if qty low (prototype rule: qty <= 10)
+        if (qty <= 10){
+          var li = document.createElement('li');
+          li.className = 'list-group-item d-flex justify-content-between align-items-center';
+          li.innerHTML = escapeHtml(name) + ' <small class="text-muted"> ('+escapeHtml(type)+')</small>' + '<span class="badge bg-warning text-dark">' + qty + ' left</span>';
+          document.getElementById('lowStockList').prepend(li);
+        }
+
+        // Close and reset
+        var modal = bootstrap.Modal.getInstance(document.getElementById('addItemModal'));
+        modal.hide();
+        form.classList.remove('was-validated'); form.reset();
+      });
+
+      function escapeHtml(str){ return String(str).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'); }
+    })();
+  </script>
+</body>
+</html>

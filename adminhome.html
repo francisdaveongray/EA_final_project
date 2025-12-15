@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Rural Health Center — Admin Home</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Site styles (shared stylesheet) -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Navbar (admin UI - no sign in / sign up) -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-success">
+    <div class="container">
+      <a class="navbar-brand text-white" href="adminhome.html">Rural Health Center</a>
+
+      <div class="d-flex align-items-center nav-icons order-lg-2 ms-auto">
+        <!-- Search -->
+        <button class="btn me-2" aria-label="Search"><i class="fa fa-search"></i></button>
+
+        <!-- Notifications -->
+        <div class="dropdown me-2">
+          <button class="btn position-relative" id="notifDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="fa fa-bell"></i>
+            <span class="badge bg-danger notif-badge">3</span>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="notifDropdown">
+            <li class="dropdown-header">Notifications</li>
+            <li><a class="dropdown-item" href="recordpas.html">3 appointments due today</a></li>
+            <li><a class="dropdown-item" href="msirecord.html">2 low-stock alerts</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="admindashboard.html">View all</a></li>
+          </ul>
+        </div>
+
+        <!-- Account -->
+        <div class="dropdown">
+          <button class="btn dropdown-toggle d-flex align-items-center" id="accountDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="fa-solid fa-user-circle fa-lg me-1"></i>
+            <span class="d-none d-md-inline">Admin</span>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="accountDropdown">
+            <li><a class="dropdown-item" href="profile.html"><i class="fa fa-user me-2"></i>Profile</a></li>
+            <li><a class="dropdown-item" href="profile.html"><i class="fa fa-cog me-2"></i>Settings</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item text-danger" href="loginpage.html"><i class="fa fa-sign-out-alt me-2"></i>Log out</a></li>
+          </ul>
+        </div>
+      </div> 
+
+      <button class="navbar-toggler ms-2" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+        aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse justify-content-end order-lg-1" id="mainNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" href="homepage.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="admindashboard.html">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="adminpas.html">PAS</a></li>
+          <li class="nav-item"><a class="nav-link" href="ims.html">Immunization</a></li>
+          <li class="nav-item"><a class="nav-link" href="msi.html">Inventory</a></li>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero (large header consistent with site) -->
+  <header class="header-landscape position-relative mb-0">
+    <img
+      src="https://pidswebs.pids.gov.ph/CDN/featured-image/Thumbnail_PR30-24.jpg"
+      alt="Rural Health Center"
+      class="img-fluid w-100 header-photo"
+    />
+    <div class="header-overlay d-flex flex-column justify-content-center align-items-center">
+      <div class="text-center px-3">
+        <h1 class="header-title mb-2">Rural Health Center — Admin</h1>
+        <p class="text-white mb-3" style="font-size:1.05rem;">Manage patient appointments, vaccination schedules, and medical inventory from a single console.</p>
+        <div class="d-flex justify-content-center gap-2">
+          <a href="admindashboard.html" class="btn btn-success btn-lg">Go to Dashboard</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container my-5">
+    <div class="row g-4">
+      <!-- Left column: quick admin actions + recent activity -->
+      <div class="col-lg-8">
+        <div class="card mb-4 login-glass-card p-3">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <h4 class="mb-0 text-success">Quick Actions</h4>
+            <small class="text-muted">Prototype</small>
+          </div>
+
+          <div class="row g-2">
+            <div class="col-sm-6 col-md-4">
+              <a href="adminpas.html" class="text-decoration-none">
+                <div class="card h-100 p-3 text-center service-card-hover">
+                  <i class="fa-solid fa-calendar-check text-success fa-2x mb-2"></i>
+                  <div class="fw-semibold">New Appointment</div>
+                  <div class="small text-muted">Create appointment</div>
+                </div>
+              </a>
+            </div>
+            <div class="col-sm-6 col-md-4">
+              <a href="ims.html" class="text-decoration-none">
+                <div class="card h-100 p-3 text-center service-card-hover">
+                  <i class="fa-solid fa-syringe text-success fa-2x mb-2"></i>
+                  <div class="fw-semibold">Add Vaccination</div>
+                  <div class="small text-muted">Record immunization</div>
+                </div>
+              </a>
+            </div>
+            <div class="col-sm-6 col-md-4">
+              <a href="msi.html" class="text-decoration-none">
+                <div class="card h-100 p-3 text-center service-card-hover">
+                  <i class="fa-solid fa-boxes text-success fa-2x mb-2"></i>
+                  <div class="fw-semibold">Add Inventory</div>
+                  <div class="small text-muted">Record supply</div>
+                </div>
+              </a>
+            </div>
+            <div class="col-sm-6 col-md-4">
+              <a href="recordpas.html" class="text-decoration-none">
+                <div class="card h-100 p-3 text-center service-card-hover">
+                  <i class="fa-solid fa-table-list text-success fa-2x mb-2"></i>
+                  <div class="fw-semibold">View PAS Records</div>
+                  <div class="small text-muted">Appointments list</div>
+                </div>
+              </a>
+            </div>
+            <div class="col-sm-6 col-md-4">
+              <a href="imsrecord.html" class="text-decoration-none">
+                <div class="card h-100 p-3 text-center service-card-hover">
+                  <i class="fa-solid fa-file-medical text-success fa-2x mb-2"></i>
+                  <div class="fw-semibold">View IMS Records</div>
+                  <div class="small text-muted">Vaccination records</div>
+                </div>
+              </a>
+            </div>
+            <div class="col-sm-6 col-md-4">
+              <a href="msirecord.html" class="text-decoration-none">
+                <div class="card h-100 p-3 text-center service-card-hover">
+                  <i class="fa-solid fa-box-open text-success fa-2x mb-2"></i>
+                  <div class="fw-semibold">View Inventory</div>
+                  <div class="small text-muted">Stock & expiry</div>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card mb-4">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <h5 class="mb-0 text-success">Recent Activity</h5>
+              <a href="admindashboard.html" class="small">See full activity</a>
+            </div>
+
+            <ul class="list-group list-group-flush mt-3">
+              <li class="list-group-item d-flex justify-content-between align-items-start">
+                <div>
+                  <div class="fw-semibold">New appointment created</div>
+                  <div class="small text-muted">Maria Santos — Consultation — 2025-12-11 09:30</div>
+                </div>
+                <span class="small text-muted">1h</span>
+              </li>
+
+              <li class="list-group-item d-flex justify-content-between align-items-start">
+                <div>
+                  <div class="fw-semibold">Inventory low stock alert</div>
+                  <div class="small text-muted">Paracetamol 500mg — 3 left</div>
+                </div>
+                <span class="small text-muted">3h</span>
+              </li>
+
+              <li class="list-group-item d-flex justify-content-between align-items-start">
+                <div>
+                  <div class="fw-semibold">Vaccination recorded</div>
+                  <div class="small text-muted">Carlos P. — Polio — 2025-12-05</div>
+                </div>
+                <span class="small text-muted">6h</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right column: KPIs summary + partners -->
+      <div class="col-lg-4">
+        <div class="card p-3 mb-4">
+          <h6 class="text-success mb-3">KPIs</h6>
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <div>
+              <div class="fw-semibold">Upcoming appointments</div>
+              <div class="h4 mb-0">76</div>
+              <small class="text-muted">this week</small>
+            </div>
+            <div>
+              <i class="fa-solid fa-calendar-check fa-2x text-success"></i>
+            </div>
+          </div>
+
+          <hr />
+
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <div>
+              <div class="fw-semibold">Vaccinations (month)</div>
+              <div class="h4 mb-0">312</div>
+              <small class="text-muted">this month</small>
+            </div>
+            <div><i class="fa-solid fa-syringe fa-2x text-success"></i></div>
+          </div>
+
+          <hr />
+
+          <div class="d-flex justify-content-between align-items-center">
+            <div>
+              <div class="fw-semibold">Low-stock items</div>
+              <div class="h4 mb-0 text-danger">5</div>
+              <small class="text-muted">needs restock</small>
+            </div>
+            <div><i class="fa-solid fa-boxes fa-2x text-warning"></i></div>
+          </div>
+        </div>
+
+        <div class="card p-3">
+          <h6 class="text-success mb-3">Partners</h6>
+          <div class="d-flex flex-wrap partners-logos justify-content-start">
+            <a href="https://www.who.int/" target="_blank" class="me-2 mb-2">
+              <img src="https://static.cdnlogo.com/logos/w/30/who.svg" alt="WHO" class="partner-logo-img">
+            </a>
+            <a href="https://doh.gov.ph/" target="_blank" class="me-2 mb-2">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/6/6f/DOH_Logo.png" alt="DOH" class="partner-logo-img">
+            </a>
+            <a href="https://www.unicef.org/" target="_blank" class="me-2 mb-2">
+              <img src="https://weadapt.org/wp-content/uploads/2023/05/unicef_vert.png" alt="UNICEF" class="partner-logo-img">
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Access other systems -->
+    <div class="mt-5 text-center">
+      <h6 class="text-success">Jump to other systems</h6>
+      <div class="d-flex justify-content-center gap-2 mt-3">
+        <a href="adminpas.html" class="btn btn-outline-success btn-sm">PAS</a>
+        <a href="ims.html" class="btn btn-outline-success btn-sm">IMS</a>
+        <a href="msi.html" class="btn btn-outline-success btn-sm">MIS</a>
+        <a href="admindashboard.html" class="btn btn-success btn-sm">Admin Dashboard</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-links mb-1">
+      <ul>
+        <li><strong>Company</strong></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#partners">Partners</a></li>
+      </ul>
+      <ul>
+        <li><strong>Contact</strong></li>
+        <li><a href="mailto:info@ruralhealthcenter.org">Email Us</a></li>
+        <li>Phone: (012) 345-6789</li>
+      </ul>
+      <ul>
+        <li><strong>Learn</strong></li>
+        <li><a href="#data">Knowledge</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+    <div class="mb-2 text-center">&copy; 2025 Rural Health Center. All Rights Reserved.</div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // Prototype: UI-only page. Replace static counts and actions with API calls in production.
+  </script>
+</body>
+</html>

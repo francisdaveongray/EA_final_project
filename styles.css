@@ -1,0 +1,364 @@
+/* Theme variables */
+:root{
+  --green-500: #2aa27c;
+  --green-700: #0f7b4a;
+  --muted: #6b776c;
+  --glass-bg: rgba(255,255,255,0.95);
+  --card-shadow: 0 10px 36px -18px rgba(42,162,124,0.14);
+  --focus-ring: rgba(34,139,34,0.12);
+  --danger: #dc3545;
+  --toast-bg: rgba(34,139,34,0.95);
+}
+
+/* Base / layout --------------------------------------------------------- */
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  background: #f5f9f6;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color: #1f3b2e;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.container { max-width: 1140px; padding-left: 16px; padding-right: 16px; }
+
+/* Navbar ----------------------------------------------------------------- */
+.navbar {
+  box-shadow: 0 4px 10px -4px #00683855;
+  z-index: 1050;
+}
+.navbar-brand {
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #fff;
+}
+
+/* Nav links / icons ----------------------------------------------------- */
+.navbar-nav .nav-link {
+  color: #fff !important;
+  padding: 0.55rem 1.1rem;
+  border-radius: 0.7em;
+  font-weight: 500;
+  font-size: 1.08rem;
+  display: inline-block;
+  background: none;
+  border: none;
+  transition: background 0.12s, color 0.12s, transform 0.06s;
+}
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+  background: rgba(255,255,255,0.14);
+  color: #f9fff0 !important;
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+.nav-icons .btn,
+.nav-icons .dropdown-toggle {
+  padding: 0.4rem 0.7rem !important;
+  font-size: 1.3rem !important;
+  border-radius: 0.7em;
+  background: none !important;
+  color: #fff !important;
+  border: none;
+  transition: background 0.12s;
+}
+.nav-icons .btn:hover,
+.nav-icons .dropdown-toggle:hover,
+.nav-icons .dropdown-toggle.show {
+  background: rgba(255,255,255,0.14) !important;
+  color: #fff !important;
+}
+.dropdown-menu .dropdown-item { font-size: 1rem; }
+
+/* Notification badge ---------------------------------------------------- */
+.notif-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  font-size: .62rem;
+  padding: .18rem .36rem;
+  border-radius: 999px;
+  line-height: 1;
+  background: var(--danger);
+  color: #fff;
+}
+
+/* Responsive tweaks for nav icons */
+@media (max-width: 991px) {
+  .nav-icons { margin-top: 8px; margin-bottom: 6px; }
+}
+@media (max-width:600px) {
+  .navbar-nav .nav-link { font-size: 0.98rem; padding: 0.38rem 0.7rem; }
+  .nav-icons .btn, .nav-icons .dropdown-toggle { font-size: 1.14rem !important; }
+}
+
+/* --- Header / hero ----------------------------------------------------- */
+/* Large site header (homepage hero) */
+.header-landscape { position: relative; min-height: 220px; margin-bottom: 0; }
+.header-photo {
+  height: 320px;
+  object-fit: cover;
+  width: 100%;
+  display: block;
+  border-radius: 0 0 1.5rem 1.5rem;
+  box-shadow: 0 2px 16px -8px #6ab27b33;
+}
+.header-overlay {
+  background: rgba(34,139,34,0.29);
+  position: absolute; top:0; left:0; width:100%; height:100%;
+  display:flex; align-items:center; justify-content:center; pointer-events:none;
+}
+.header-title {
+  color:#fff; font-size:2.3rem; font-weight:700;
+  text-shadow:2px 2px 12px rgba(0,0,0,0.42);
+}
+.header-title span { font-size:1.3rem; font-weight:400; }
+
+/* Small glass-overlap header used on admin/home pages */
+.login-header-photo {
+  height: 170px;
+  object-fit: cover;
+  width: 100%;
+  display: block;
+  border-radius: 0 0 1.5rem 1.5rem;
+  box-shadow: 0 2px 16px -8px rgba(106,178,123,0.22);
+  margin-bottom: -45px;
+  z-index: 1;
+  position: relative;
+}
+
+/* Glass-green overlay: subtle gradient for legibility */
+.login-header-overlay {
+  background: linear-gradient(180deg, rgba(34,139,34,0.24), rgba(34,139,34,0.12));
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 170px;
+  display: flex; align-items: center; justify-content: center;
+  pointer-events: none; /* keep overlay non-blocking by default */
+  border-radius: 0 0 1.5rem 1.5rem;
+  z-index: 2;
+}
+
+/* Re-enable pointer events only for actionable children (buttons/links/controls) */
+.header-overlay a,
+.header-overlay button,
+.header-overlay .text-center,
+.login-header-overlay a,
+.login-header-overlay button,
+.login-header-overlay .text-center,
+.login-header-overlay .form-control,
+.login-header-overlay .form-select,
+.login-header-overlay .btn {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+/* Title inside overlay */
+.login-title, .header-title {
+  color: #fff;
+  font-weight: 700;
+  text-shadow: 2px 2px 12px rgba(0,0,0,0.42);
+}
+.login-title { font-size: 2.0rem; margin: 0; }
+.login-title span { font-size: 1.05rem; font-weight: 400; }
+
+/* Ensure hero image fills without stretching on narrow screens */
+.login-header-photo img,
+.header-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* --- Sections / cards -------------------------------------------------- */
+.pas-section { background: #eaffec; padding: 40px 0; margin-bottom:32px; box-shadow:0 2px 18px -8px #6ab27b55; }
+.pas-img-landscape { width:100%; max-width:700px; height:250px; object-fit:cover; border-radius:12px; box-shadow:0 2px 10px -2px #6ab27b22; }
+
+.service-card-hover { transition: box-shadow 0.18s, transform 0.18s; }
+.service-card-hover:hover, .service-card-hover:focus {
+  box-shadow:0 6px 18px -6px #6ab27b77; transform: translateY(-3px) scale(1.03); cursor:pointer;
+}
+
+/* Partners / logos ----------------------------------------------------- */
+.partners-logos { justify-content:center; flex-wrap:wrap; align-items:center; display:flex; gap:12px; }
+.partner-logo-img {
+  max-width:110px; max-height:110px; min-width:85px; min-height:85px; object-fit:contain;
+  border-radius:16px; box-shadow:0 2px 14px -6px #6ab27baa, 0 0 5px #fff; background:#fff; padding:6px 9px;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.partner-logo-img:hover { transform: scale(1.07); box-shadow:0 6px 18px -8px #40875f77; }
+.partner-logo-label { font-size:1.18rem; text-align:center; margin-top:0.2rem; }
+
+/* --- Cards / Dashboard components ------------------------------------- */
+.login-glass-card {
+  backdrop-filter: blur(7px);
+  background: var(--glass-bg);
+  box-shadow: var(--card-shadow);
+  border-radius: 1.2rem;
+}
+
+/* System cards */
+.system-card {
+  border-radius: 12px; border: 0;
+  box-shadow: 0 6px 22px -12px rgba(42,162,124,0.18);
+  transition: transform .12s ease, box-shadow .12s ease;
+  background: #fff;
+}
+.system-card:hover { transform: translateY(-6px); box-shadow:0 10px 30px -12px rgba(42,162,124,0.25); }
+
+/* Small icon style used inside cards and lists */
+.icon { font-size: 2rem; color: var(--green-700); }
+.icon-wrap {
+  width: 54px; height: 54px; border-radius: 10px; background: rgba(42,162,124,0.08);
+  display:inline-flex; align-items:center; justify-content:center;
+}
+.icon-wrap .icon { font-size: 1.4rem; color: var(--green-500); }
+
+/* Stats cards */
+.stats-card {
+  border-radius: 12px; border: 0; box-shadow: 0 6px 18px -12px rgba(42,162,124,0.12); background: #fff;
+}
+
+/* Dashboard feature list */
+.dashboard-feature-list { list-style:none; padding-left:0; margin:0; }
+.dashboard-feature-list li {
+  padding: 10px 0; border-bottom: 1px dashed #e6f4ec; color:#334e3d;
+  display:flex; align-items:center; gap:12px;
+}
+.dashboard-feature-list li .icon {
+  display:inline-flex; width:34px; height:34px; align-items:center; justify-content:center;
+  background: #e9f9ef; border-radius:6px; color:var(--green-500);
+}
+
+/* Tables ---------------------------------------------------------------- */
+.table thead th { background:#f7fdf6; border-bottom: 1px solid #e6f4ec; }
+.table-hover tbody tr:hover { background: #f4fff6; }
+.table-responsive { overflow-x:auto; }
+
+/* Forms / modals -------------------------------------------------------- */
+/* Ensure inputs are visible/readable (fix for invisible text in some contexts) */
+.modal .form-control,
+input.form-control,
+textarea.form-control,
+select.form-select {
+  color: #1f3b2e !important;
+  background: #fff !important;
+  -webkit-text-fill-color: #1f3b2e;
+}
+
+/* Focus ring */
+input.form-control:focus,
+textarea.form-control:focus,
+.form-select:focus,
+.btn:focus {
+  box-shadow: 0 0 0 4px var(--focus-ring);
+  border-color: var(--green-500) !important;
+}
+
+/* Modal content rounding */
+.modal-content { border-radius: 12px; }
+
+/* Form icon color */
+.form-label i { color: #2f6b3f; }
+
+/* Low-stock / badges ---------------------------------------------------- */
+.list-group-item .badge { min-width: 48px; text-align:center; }
+.badge.bg-warning { background: #ffd966; color: #3b2d00; }
+
+/* Buttons ---------------------------------------------------------------- */
+.btn-success {
+  background: linear-gradient(180deg,var(--green-500),var(--green-700));
+  border: none;
+  box-shadow: 0 6px 18px -10px rgba(42,162,124,0.28);
+  color: #fff;
+}
+.btn-outline-success {
+  color: var(--green-700); border-color: rgba(34,139,34,0.12);
+}
+.btn-outline-success:hover {
+  background: rgba(42,162,124,0.06); color: var(--green-700);
+}
+
+/* Avatar helper (profile/account page) ---------------------------------- */
+.avatar-img {
+  width: 84px;
+  height: 84px;
+  border-radius: 999px;
+  object-fit: cover;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+  border: 3px solid rgba(255,255,255,0.9);
+}
+
+/* Toast helper */
+.toast.success {
+  background: var(--toast-bg);
+  color: #fff;
+  border: 0;
+}
+.toast.success .btn-close {
+  filter: invert(1);
+}
+
+/* Allow interactive controls inside the glass overlay while keeping overlay non-interactive */
+.header-overlay,
+.login-header-overlay {
+  /* keep overlay from blocking underlying layout by default */
+  pointer-events: none;
+}
+
+/* Re-enable pointer events only for actionable children inside the overlay */
+.header-overlay a,
+.header-overlay button,
+.header-overlay .text-center,
+.login-header-overlay a,
+.login-header-overlay button,
+.login-header-overlay .text-center,
+.login-header-overlay .form-control,
+.login-header-overlay .form-select,
+.login-header-overlay .btn {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+/* Access other systems block -------------------------------------------- */
+.access-systems { margin-top: 1.25rem; }
+.access-systems h6 { margin-bottom: .5rem; color:var(--green-700); font-weight:600; }
+.access-systems .btn-sm { padding: .35rem .6rem; font-size: .85rem; }
+
+/* Small helper classes -------------------------------------------------- */
+.text-muted-small { color: var(--muted); font-size: .95rem; }
+.kpi { font-size: 1.6rem; font-weight:700; color:#214b36; }
+
+/* Footer ---------------------------------------------------------------- */
+.footer-links { display:flex; flex-wrap:wrap; gap:40px; justify-content:center; margin-bottom:18px; }
+.footer-links ul { list-style:none; padding-left:0; margin-bottom:0; font-size:1rem; line-height:2; }
+.footer-links ul li a { text-decoration:none; color:#218838; transition: color .15s; }
+.footer-links ul li a:hover { color:#43a047; text-decoration:underline; }
+.footer-social a { margin:0 6px; font-size:1.5rem; color:#218838; transition:color .15s; }
+footer { background:#e9f9ef; padding:10px 0; text-align:center; color:#218838; font-size:.95rem; border-top:1px solid #b2d9ce; }
+
+/* Accessibility / focus states ------------------------------------------ */
+a:focus, button:focus, .btn:focus { outline: 3px solid rgba(34,139,34,0.12); outline-offset: 3px; }
+
+/* Responsive adjustments ------------------------------------------------ */
+@media (max-width: 991px) {
+  .footer-links { gap: 22px; }
+  .icon-wrap { width: 48px; height: 48px; }
+}
+@media (max-width: 768px) {
+  .header-title { font-size: 1.8rem; }
+  .pas-img-landscape { height: 150px; }
+  .login-header-overlay, .header-overlay { height: 140px; }
+  .login-header-photo { height: 140px; margin-bottom: -30px; }
+}
+@media (max-width: 600px) {
+  .header-photo { height: 130px; }
+  .login-header-photo, .login-header-overlay { height: 70px; }
+  .login-title { font-size: 1.05rem; }
+  .dashboard-feature-list li { font-size: .95rem; }
+}

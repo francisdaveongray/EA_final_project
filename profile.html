@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin Account — Rural Health Center</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Site styles -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-success">
+    <div class="container">
+      <a class="navbar-brand text-white" href="adminhome.html">Rural Health Center</a>
+
+      <div class="d-flex align-items-center nav-icons order-lg-2 ms-auto">
+        <button class="btn me-2" aria-label="Search"><i class="fa fa-search"></i></button>
+
+        <div class="dropdown me-2">
+          <button class="btn position-relative" id="notifDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="fa fa-bell"></i>
+            <span class="badge bg-danger notif-badge">3</span>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="notifDropdown">
+            <li class="dropdown-header">Notifications</li>
+            <li><a class="dropdown-item" href="recordpas.html">3 appointments due today</a></li>
+            <li><a class="dropdown-item" href="msirecord.html">2 low-stock alerts</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="admindashboard.html">View all</a></li>
+          </ul>
+        </div>
+
+        <div class="dropdown">
+          <button class="btn dropdown-toggle d-flex align-items-center" id="accountDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="fa-solid fa-user-circle fa-lg me-1"></i>
+            <span class="d-none d-md-inline">Admin</span>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end shadow" aria-labelledby="accountDropdown">
+            <li><a class="dropdown-item" href="admindashboard.html"><i class="fa fa-home me-2"></i>Dashboard</a></li>
+            <li><a class="dropdown-item" href="profile.html"><i class="fa fa-user me-2"></i>Account</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item text-danger" href="loginpage.html"><i class="fa fa-sign-out-alt me-2"></i>Log out</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <button class="navbar-toggler ms-2" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+        aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse justify-content-end order-lg-1" id="mainNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="adminhome.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="admindashboard.html">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="adminpas.html">PAS</a></li>
+          <li class="nav-item"><a class="nav-link" href="ims.html">IMS</a></li>
+          <li class="nav-item"><a class="nav-link" href="msi.html">MIS</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Small glass header -->
+  <div class="position-relative" style="margin-bottom:-40px;">
+    <img src="https://res.cloudinary.com/dbaxkpe6a/image/upload/v1730869298/medium_What_is_the_meaning_of_patient_care_2a9c5eef1d.png"
+         alt="Rural Health Center" class="img-fluid w-100 login-header-photo" />
+    <div class="login-header-overlay d-flex flex-column justify-content-center align-items-center">
+      <h2 class="login-title mb-1">Account Settings</h2>
+      <div class="text-white" style="font-size:.95rem">Manage your profile, security and preferences</div>
+    </div>
+  </div>
+
+  <main class="container my-5" style="position:relative; z-index:2;">
+    <div class="row g-4">
+      <!-- Profile form -->
+      <div class="col-lg-8">
+        <div class="card login-glass-card p-4">
+          <div class="d-flex align-items-center mb-3">
+            <div class="me-3">
+              <img id="avatarImg" src="https://static.wikia.nocookie.net/disney/images/9/96/Ariana_Grande_at_the_2020_Grammy_Awards.jpg/revision/latest?cb=20210527173655"
+                   alt="avatar" class="rounded-circle" width="84" height="84" style="object-fit:cover; box-shadow:0 4px 12px rgba(0,0,0,.12);">
+            </div>
+            <div class="flex-grow-1">
+              <h5 class="mb-0">Administrator</h5>
+              <small class="text-muted">Rural Health Center</small>
+            </div>
+            <div>
+              <button class="btn btn-outline-secondary btn-sm" id="changeAvatarBtn">Change avatar</button>
+            </div>
+          </div>
+
+          <form id="profileForm" class="needs-validation" novalidate>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="fullName" class="form-label">Full name</label>
+                <input type="text" class="form-control" id="fullName" value="Admin User" required>
+                <div class="invalid-feedback">Please enter name.</div>
+              </div>
+              <div class="col-md-6">
+                <label for="role" class="form-label">Role</label>
+                <input type="text" class="form-control" id="role" value="Administrator" readonly>
+              </div>
+
+              <div class="col-md-6">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" class="form-control" id="email" value="admin@example.com" required>
+                <div class="invalid-feedback">Please enter a valid email.</div>
+              </div>
+              <div class="col-md-6">
+                <label for="phone" class="form-label">Phone</label>
+                <input type="tel" class="form-control" id="phone" value="0917-000-111" required>
+                <div class="invalid-feedback">Please enter phone number.</div>
+              </div>
+
+              <div class="col-12">
+                <label for="org" class="form-label">Organization</label>
+                <input type="text" id="org" class="form-control" value="Rural Health Center" required>
+                <div class="invalid-feedback">Please enter organization name.</div>
+              </div>
+
+              <div class="col-12">
+                <label for="bio" class="form-label">Notes / Bio</label>
+                <textarea id="bio" class="form-control" rows="3"> </textarea>
+              </div>
+
+              <div class="col-12 d-flex justify-content-end gap-2">
+                <button type="button" class="btn btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#changePasswordModal">
+                  Change password
+                </button>
+                <button type="submit" class="btn btn-success">Save changes</button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Security & preferences card -->
+        <div class="card mt-4 p-3">
+          <div class="card-body">
+            <h5 class="text-success mb-3">Security & Preferences</h5>
+
+            <div class="row g-3 align-items-center">
+              <div class="col-md-8">
+                <div class="fw-semibold">Two-factor authentication (2FA)</div>
+                <div class="small text-muted">Enable an extra layer of security for this account.</div>
+              </div>
+              <div class="col-md-4 text-md-end">
+                <div class="form-check form-switch">
+                  <input class="form-check-input" type="checkbox" id="toggle2fa">
+                  <label class="form-check-label" for="toggle2fa"></label>
+                </div>
+              </div>
+
+              <div class="col-md-8">
+                <div class="fw-semibold">Notifications</div>
+                <div class="small text-muted">Receive email notifications for appointments and alerts.</div>
+              </div>
+              <div class="col-md-4 text-md-end">
+                <div class="form-check form-switch">
+                  <input class="form-check-input" type="checkbox" id="toggleNotif" checked>
+                  <label class="form-check-label" for="toggleNotif"></label>
+                </div>
+              </div>
+
+              <div class="col-12">
+                <label class="form-label">Preferred language</label>
+                <select id="langSelect" class="form-select" style="max-width:260px;">
+                  <option>English</option>
+                  <option>Filipino</option>
+                  <option>Bisaya</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right column: Account actions, recent sessions, activity -->
+      <div class="col-lg-4">
+        <div class="card p-3 mb-3">
+          <h6 class="text-success mb-2">Account</h6>
+          <div class="mb-2 small text-muted">Signed in as <strong>admin@example.com</strong></div>
+          <div class="d-grid gap-2">
+            <a href="admindashboard.html" class="btn btn-success btn-sm">Open Dashboard</a>
+            <a href="profile.html" class="btn btn-outline-secondary btn-sm">View profile</a>
+            <a href="loginpage.html" class="btn btn-outline-danger btn-sm">Log out</a>
+          </div>
+        </div>
+
+        <div class="card p-3 mb-3">
+          <h6 class="text-success mb-3">Recent sessions</h6>
+          <ul class="list-unstyled mb-0">
+            <li class="small mb-2">Chrome on Windows — 2025-12-10 09:12 <span class="text-muted d-block">IP: 203.0.113.7</span></li>
+            <li class="small mb-2">Firefox on Android — 2025-12-08 14:40 <span class="text-muted d-block">IP: 203.0.113.84</span></li>
+          </ul>
+        </div>
+
+        <div class="card p-3">
+          <h6 class="text-success mb-3">Recent activity</h6>
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item small">Changed appointment schedule — 2h ago</li>
+            <li class="list-group-item small">Added new vaccine record — 8h ago</li>
+            <li class="list-group-item small">Updated inventory item — 1d ago</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Change password modal -->
+  <div class="modal fade" id="changePasswordModal" tabindex="-1" aria-labelledby="changePasswordLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <form class="modal-content needs-validation" id="changePasswordForm" novalidate>
+        <div class="modal-header">
+          <h5 class="modal-title" id="changePasswordLabel"><i class="fa fa-key me-2"></i>Change password</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label">Current password</label>
+            <input type="password" id="currentPassword" class="form-control" required>
+            <div class="invalid-feedback">Enter current password.</div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">New password</label>
+            <input type="password" id="newPassword" class="form-control" minlength="8" required>
+            <div class="invalid-feedback">Minimum 8 characters required.</div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Confirm new password</label>
+            <input type="password" id="confirmNewPassword" class="form-control" required>
+            <div class="invalid-feedback" id="confirmPwdFeedback">Passwords must match.</div>
+          </div>
+          <div class="small text-muted">This is prototype-only. Password changes are not persisted.</div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-bs-dismiss="modal" type="button">Close</button>
+          <button type="submit" class="btn btn-success">Update password</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast for save confirmation -->
+  <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 9999;">
+    <div id="saveToast" class="toast align-items-center text-bg-success border-0" role="alert" aria-live="polite" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body">Changes saved (prototype).</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Profile form save (prototype: client-side only)
+      var profileForm = document.getElementById('profileForm');
+      var saveToastEl = document.getElementById('saveToast');
+      var saveToast = new bootstrap.Toast(saveToastEl);
+
+      profileForm.addEventListener('submit', function (e) {
+        if (!profileForm.checkValidity()) {
+          e.preventDefault();
+          e.stopPropagation();
+          profileForm.classList.add('was-validated');
+          return;
+        }
+        e.preventDefault();
+        // In prototype, just show toast
+        saveToast.show();
+      });
+
+      // Change password form validation / demo
+      var changePasswordForm = document.getElementById('changePasswordForm');
+      var newPwd = document.getElementById('newPassword');
+      var confirmPwd = document.getElementById('confirmNewPassword');
+      var confirmFeedback = document.getElementById('confirmPwdFeedback');
+
+      function passwordsMatch() {
+        return newPwd.value === confirmPwd.value;
+      }
+
+      [newPwd, confirmPwd].forEach(function (el) {
+        el.addEventListener('input', function () {
+          if (confirmPwd.value.length > 0) {
+            if (!passwordsMatch()) {
+              confirmPwd.setCustomValidity('Passwords do not match');
+              confirmFeedback.textContent = 'Passwords do not match.';
+            } else {
+              confirmPwd.setCustomValidity('');
+              confirmFeedback.textContent = 'Passwords must match.';
+            }
+          } else {
+            confirmPwd.setCustomValidity('');
+            confirmFeedback.textContent = 'Passwords must match.';
+          }
+        });
+      });
+
+      changePasswordForm.addEventListener('submit', function (e) {
+        if (!changePasswordForm.checkValidity()) {
+          e.preventDefault(); e.stopPropagation();
+          changePasswordForm.classList.add('was-validated');
+          return;
+        }
+        e.preventDefault();
+        // Close modal and show save toast
+        var modal = bootstrap.Modal.getInstance(document.getElementById('changePasswordModal'));
+        modal.hide();
+        saveToast.show();
+        changePasswordForm.classList.remove('was-validated');
+        changePasswordForm.reset();
+      });
+
+      // Avatar change (prototype — client-side only, accepts local file)
+      document.getElementById('changeAvatarBtn').addEventListener('click', function () {
+        var input = document.createElement('input');
+        input.type = 'file';
+        input.accept = 'image/*';
+        input.onchange = function () {
+          var file = input.files[0];
+          if (!file) return;
+          var reader = new FileReader();
+          reader.onload = function (ev) {
+            document.getElementById('avatarImg').src = ev.target.result;
+            saveToast.show();
+          };
+          reader.readAsDataURL(file);
+        };
+        input.click();
+      });
+
+    })();
+  </script>
+</body>
+</html>

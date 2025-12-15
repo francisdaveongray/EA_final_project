@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login - Rural Health Center (Prototype)</title>
+
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Navbar Brand Only (minimal for login) -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-success">
+    <div class="container">
+      <a class="navbar-brand text-white" href="homepage.html">Rural Health Center</a>
+      <div class="ms-auto d-flex align-items-center">
+        <a href="homepage.html" class="btn btn-outline-light me-2">Home</a>
+        <a href="signuppage.html" class="btn btn-outline-light">Sign Up</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Header Photo -->
+  <div class="position-relative" style="margin-bottom:-40px;">
+    <img
+      src="https://res.cloudinary.com/dbaxkpe6a/image/upload/v1730869298/medium_What_is_the_meaning_of_patient_care_2a9c5eef1d.png"
+      alt="Rural Health Center"
+      class="img-fluid w-100 login-header-photo"
+    />
+    <div class="login-header-overlay d-flex flex-column justify-content-center align-items-center">
+      <span class="login-title text-center px-2">
+        Rural Health Center<br>
+        <span>Accessible Health for Every Community</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- Login Card -->
+  <div class="container" style="position:relative; z-index:2;">
+    <div class="row justify-content-center">
+      <div class="col-md-6 col-lg-5">
+        <div class="card border border-success border-2 shadow login-glass-card p-4 mt-5">
+
+          <!-- Role toggle -->
+          <div class="d-flex justify-content-center mb-3 role-toggle" role="tablist" aria-label="Login role">
+            <button type="button" id="patientBtn" class="btn btn-outline-success me-2 active" aria-pressed="true">
+              <i class="fa-solid fa-user-injured me-1"></i> Patient
+            </button>
+            <button type="button" id="adminBtn" class="btn btn-outline-success" aria-pressed="false">
+              <i class="fa-solid fa-user-shield me-1"></i> Admin
+            </button>
+          </div>
+
+          <h3 id="formHeading" class="mb-3 text-success text-center">
+            <i id="formIcon" class="fa-solid fa-user-circle me-2"></i>
+            Log In as Patient
+          </h3>
+
+          <!-- Bootstrap validation: needs-validation -->
+          <form id="loginForm" class="needs-validation" novalidate>
+            <div class="mb-3">
+              <label for="loginEmail" class="form-label">
+                <i class="fa fa-envelope me-2"></i>Email address
+              </label>
+              <input type="email" class="form-control" id="loginEmail" required autocomplete="username" />
+              <div class="invalid-feedback">
+                Please enter a valid email address.
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="loginPassword" class="form-label">
+                <i class="fa fa-lock me-2"></i>Password
+              </label>
+              <input type="password" class="form-control" id="loginPassword" required autocomplete="current-password" minlength="6" />
+              <div class="invalid-feedback">
+                Please enter your password (6 characters or more).
+              </div>
+            </div>
+
+            <!-- Optional extra field for admin (hidden for patient) -->
+            <div class="mb-3 d-none" id="adminSecretField">
+              <label for="adminSecret" class="form-label">
+                <i class="fa fa-key me-2"></i>Admin Code
+              </label>
+              <input type="password" class="form-control" id="adminSecret" placeholder="Enter admin code " />
+              <div class="invalid-feedback">
+                Admin code required for admin sign in.
+              </div>
+            </div>
+
+            <div class="mb-3 text-end">
+              <a href="#" class="text-success text-decoration-underline">Forgot password?</a>
+            </div>
+
+            <button type="submit" id="submitBtn" class="btn btn-success w-100">Log In</button>
+
+            <div class="mt-3 text-center">
+              <span id="signupNote">Don't have an account? <a href="signuppage.html">Sign Up</a></span>
+              <span class="d-block role-note mt-2" id="roleNoteText">You're signing in as a Patient. Admins will be redirected to the admin dashboard.</span>
+            </div>
+          </form>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer with links (same as homepage footer for consistency) -->
+  <footer>
+    <div class="footer-links mb-1">
+      <ul>
+        <li><strong>Company</strong></li>
+        <li><a href="homepage.html#about">About</a></li>
+        <li><a href="homepage.html#partners">Partners</a></li>
+      </ul>
+      <ul>
+        <li><strong>Contact</strong></li>
+        <li><a href="mailto:info@ruralhealthcenter.org">Email Us</a></li>
+        <li>Phone: (012) 345-6789</li>
+      </ul>
+      <ul>
+        <li><strong>Learn</strong></li>
+        <li><a href="homepage.html#data">Knowledge</a></li>
+        <li><a href="homepage.html#faq">FAQ</a></li>
+      </ul>
+      <ul>
+        <li><strong>Services</strong></li>
+        <li>Immunization</li>
+        <li>Consultation</li>
+        <li>Deworming</li>
+        <li>Pre-natal Checkup</li>
+      </ul>
+      <ul>
+        <li><strong>Industry</strong></li>
+        <li>Healthcare Innovation</li>
+        <li>Partnership Programs</li>
+      </ul>
+      <ul class="footer-social mt-2">
+        <li><strong>Social Media</strong></li>
+        <li>
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+          <a href="#"><i class="fab fa-linkedin"></i></a>
+        </li>
+      </ul>
+    </div>
+    <div class="mb-2">&copy; 2025 Rural Health Center. All rights reserved.</div>
+  </footer>
+
+  <!-- Bootstrap JS (bundle includes Popper) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // NOTE: Prototype-only JS. This file demonstrates UI behavior and
+      // client-side validation using Bootstrap. Replace the demo redirects
+      // and client-side checks with secure server-side authentication in production.
+
+      var currentRole = 'patient';
+      var patientBtn = document.getElementById('patientBtn');
+      var adminBtn = document.getElementById('adminBtn');
+      var formHeading = document.getElementById('formHeading');
+      var formIcon = document.getElementById('formIcon');
+      var adminSecretField = document.getElementById('adminSecretField');
+      var adminSecretInput = document.getElementById('adminSecret');
+      var signupNote = document.getElementById('signupNote');
+      var roleNoteText = document.getElementById('roleNoteText');
+      var submitBtn = document.getElementById('submitBtn');
+      var form = document.getElementById('loginForm');
+
+      function setRole(role) {
+        currentRole = role;
+        if (role === 'patient') {
+          patientBtn.classList.add('active');
+          adminBtn.classList.remove('active');
+          patientBtn.setAttribute('aria-pressed', 'true');
+          adminBtn.setAttribute('aria-pressed', 'false');
+
+          formHeading.innerHTML = '<i id="formIcon" class="fa-solid fa-user-circle me-2"></i>Log In as Patient';
+          formIcon.className = 'fa-solid fa-user-circle me-2';
+          adminSecretField.classList.add('d-none');
+          adminSecretInput.removeAttribute('required');
+          signupNote.style.display = 'inline';
+          roleNoteText.textContent = "You're signing in as a Patient. After login you'll be taken to the patient welcome page.";
+          submitBtn.textContent = 'Log In';
+        } else {
+          adminBtn.classList.add('active');
+          patientBtn.classList.remove('active');
+          adminBtn.setAttribute('aria-pressed', 'true');
+          patientBtn.setAttribute('aria-pressed', 'false');
+
+          formHeading.innerHTML = '<i id="formIcon" class="fa-solid fa-user-shield me-2"></i>Log In as Admin';
+          formIcon.className = 'fa-solid fa-user-shield me-2';
+          adminSecretField.classList.remove('d-none');
+          adminSecretInput.setAttribute('required', 'required');
+          signupNote.style.display = 'none'; // typically admins don't self-register
+          roleNoteText.textContent = "You're signing in as an Admin. After login you'll be redirected to the admin dashboard.";
+          submitBtn.textContent = 'Sign in as Admin';
+        }
+
+        // clear previous validation state so UX is fresh when switching
+        form.classList.remove('was-validated');
+      }
+
+      patientBtn.addEventListener('click', function () { setRole('patient'); });
+      adminBtn.addEventListener('click', function () { setRole('admin'); });
+
+      // Bootstrap custom validation handling (official pattern)
+      form.addEventListener('submit', function (event) {
+        if (!form.checkValidity()) {
+          event.preventDefault();
+          event.stopPropagation();
+          form.classList.add('was-validated');
+          return;
+        }
+
+        // Demo-only behavior: prevent network auth and redirect to static pages.
+        // In production, replace this with a fetch/XHR POST to your auth endpoint over HTTPS.
+        event.preventDefault();
+
+        if (currentRole === 'patient') {
+          window.location.href = 'welcomelogin.html';
+        } else {
+          window.location.href = 'adminhome.html';
+        }
+      }, false);
+
+      // initialize
+      setRole(currentRole);
+
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Patient Appointment Scheduler</title>
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Integrated Navigation Bar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-success">
+    <div class="container">
+      <a class="navbar-brand text-white" href="homepage.html">Rural Health Center</a>
+      <div class="ms-auto d-flex">
+        <a href="homepage.html" class="btn btn-outline-light me-2">Home</a>
+      </div>
+    </div>
+  </nav>
+  <div class="container">
+    <h2 class="mb-4 text-success">Patient Appointment Scheduler (PAS)</h2>
+    <div class="row">
+      <div class="col-md-6">
+        <form id="appointmentForm" class="border p-3 rounded bg-light">
+          <div class="mb-3">
+            <label for="patientName" class="form-label">Patient Name</label>
+            <input type="text" class="form-control" id="patientName" required>
+          </div>
+          <div class="mb-3">
+            <label for="patientEmail" class="form-label">Email address</label>
+            <input type="email" class="form-control" id="patientEmail" required>
+          </div>
+          <div class="mb-3">
+            <label for="appointmentDate" class="form-label">Appointment Date</label>
+            <input type="date" class="form-control" id="appointmentDate" required>
+          </div>
+          <div class="mb-3">
+            <label for="appointmentTime" class="form-label">Appointment Time</label>
+            <input type="time" class="form-control" id="appointmentTime" required>
+          </div>
+          <div class="mb-3">
+            <label for="patientReason" class="form-label">Reason for Visit</label>
+            <textarea class="form-control" id="patientReason" rows="2"></textarea>
+          </div>
+          <button type="submit" class="btn btn-success w-100">Schedule Appointment</button>
+        </form>
+        <div class="mt-4">
+          <h6>Go Back to Home:</h6>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="homepage.html" class="btn btn-success btn-sm">Back to Home</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <h4 class="text-success">Scheduled Appointments</h4>
+        <table class="table table-striped" id="appointmentsTable">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Date</th>
+              <th>Time</th>
+              <th>Reason</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Scheduled appointments appear here -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <footer>
+    &copy; 2025 Rural Health Center. All rights reserved.
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    document.getElementById('appointmentForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('patientName').value;
+      const email = document.getElementById('patientEmail').value;
+      const date = document.getElementById('appointmentDate').value;
+      const time = document.getElementById('appointmentTime').value;
+      const reason = document.getElementById('patientReason').value;
+      const table = document.getElementById('appointmentsTable').querySelector('tbody');
+      const row = table.insertRow();
+      row.insertCell(0).textContent = name;
+      row.insertCell(1).textContent = email;
+      row.insertCell(2).textContent = date;
+      row.insertCell(3).textContent = time;
+      row.insertCell(4).textContent = reason;
+      document.getElementById('appointmentForm').reset();
+    });
+  </script>
+</body>
+</html>

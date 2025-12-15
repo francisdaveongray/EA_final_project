@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Inventory Records</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-light bg-success">
+    <div class="container">
+      <a class="navbar-brand text-white" href="admindashboard.html">Rural Health Center</a>
+      <div class="ms-auto">
+        <a class="btn btn-outline-light me-2" href="msi.html">Inventory Home</a>
+        <a class="btn btn-outline-light" href="admindashboard.html">Dashboard</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="position-relative" style="margin-bottom:-40px;">
+    <img src="https://media.sortly.com/wp-content/uploads/2018/07/12130452/Flat-lay-of-various-medical-supplies-on-gray-background-624567292_2125x1416.jpeg"
+         alt="Inventory header" class="img-fluid w-100 login-header-photo" />
+    <div class="login-header-overlay d-flex flex-column justify-content-center align-items-center">
+      <span class="login-title text-center px-2">
+        Inventory Records<br>
+        <span>All stock items</span>
+      </span>
+    </div>
+  </div>
+
+  <main class="container my-5" style="position:relative; z-index:2;">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h4 class="mb-0 text-success">All Items</h4>
+      <div>
+        <button class="btn btn-success me-2" onclick="downloadCSV()">Export CSV</button>
+        <a class="btn btn-outline-secondary" href="msi.html">Back to MIS</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <table class="table table-striped" id="inventoryTable">
+          <thead class="table-light">
+            <tr><th>SKU</th><th>Item</th><th>Type</th><th>Qty</th><th>Expiry</th><th>Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>SKU-001</td><td>Paracetamol 500mg</td><td>Medicine</td><td>3</td><td>2026-03-01</td><td>Keep dry</td></tr>
+            <tr><td>SKU-010</td><td>Tetanus Vaccine</td><td>Vaccine</td><td>8</td><td>2025-12-30</td><td>Store cold</td></tr>
+            <tr><td>SKU-023</td><td>Bandages</td><td>Consumable</td><td>120</td><td>N/A</td><td>-</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Access Other Systems -->
+    <div class="mt-4">
+      <h6>Access Other Systems:</h6>
+      <div class="d-flex flex-wrap gap-2">
+        <a href="adminpas.html" class="btn btn-outline-success btn-sm">Patient Appointment Scheduler</a>
+        <a href="ims.html" class="btn btn-outline-success btn-sm">Immunization Monitoring</a>
+        <a href="adminhome.html" class="btn btn-success btn-sm">Back to Home</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="mb-2 text-center">&copy; 2025 Rural Health Center. All rights reserved.</div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    function downloadCSV(){
+      var rows = Array.from(document.querySelectorAll('#inventoryTable tr')).map(tr => {
+        return Array.from(tr.querySelectorAll('th,td')).map(td=>'"'+td.textContent.trim().replace(/"/g,'""')+'"').join(',');
+      });
+      var blob = new Blob([rows.join('\n')], {type:'text/csv'});
+      var url = URL.createObjectURL(blob); var a = document.createElement('a'); a.href = url; a.download = 'inventory.csv'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>
